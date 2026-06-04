@@ -1,74 +1,23 @@
 # Usage
 
-本文档提供 `java-dev-helper` 的基础使用示例。
+本文档提供 `java-dev-helper` 的基础使用说明。当前版本是最小 Maven Java 17 工具库骨架，工具类暂时为空，后续版本会逐步补充具体方法。
 
-## StringUtils
+## 当前 package
 
 ```java
-import io.github.javadevhelper.util.StringUtils;
-
-boolean blank = StringUtils.isBlank("   ");
-boolean notBlank = StringUtils.isNotBlank("user");
-
-String camelName = StringUtils.toCamelCase("user_name");
-String snakeName = StringUtils.toSnakeCase("userName");
+package io.github.tankai900517.devhelper;
 ```
 
-输出结果：
+## 已预留类
 
 ```text
-blank = true
-notBlank = true
-camelName = "userName"
-snakeName = "user_name"
+StringUtils
+SqlNameUtils
+ResponseBuilder
 ```
 
-## SqlNameUtils
+## 运行测试
 
-```java
-import io.github.javadevhelper.util.SqlNameUtils;
-
-boolean tableNameOk = SqlNameUtils.isValidTableName("sys_user");
-boolean columnNameOk = SqlNameUtils.isValidColumnName("user_name");
-boolean unsafeName = SqlNameUtils.isValidTableName("user;drop table user");
-```
-
-输出结果：
-
-```text
-tableNameOk = true
-columnNameOk = true
-unsafeName = false
-```
-
-也可以在需要明确失败原因时使用校验方法：
-
-```java
-SqlNameUtils.validateTableName("sys_user");
-SqlNameUtils.validateColumnName("user_name");
-```
-
-当名称不合法时，方法会抛出 `IllegalArgumentException`。
-
-## ResponseBuilder
-
-```java
-import io.github.javadevhelper.util.ResponseBuilder;
-
-ResponseBuilder.Response<String> ok = ResponseBuilder.success("created");
-ResponseBuilder.Response<Void> failed = ResponseBuilder.failure("USER_NOT_FOUND", "User not found");
-```
-
-示例响应字段：
-
-```text
-ok.success = true
-ok.code = "SUCCESS"
-ok.message = "Success"
-ok.data = "created"
-
-failed.success = false
-failed.code = "USER_NOT_FOUND"
-failed.message = "User not found"
-failed.data = null
+```bash
+mvn test
 ```

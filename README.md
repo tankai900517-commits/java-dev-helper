@@ -1,27 +1,25 @@
 # java-dev-helper
 
-`java-dev-helper` 是一个轻量级 Java backend developer utility toolkit，面向 Java 后端和企业系统开发中的常见小工具需求。项目保持最小 Maven Java 库结构，不依赖 Spring Boot，也不绑定任何业务框架，方便复制、学习、扩展和二次维护。
+`java-dev-helper` 是一个轻量级 Java backend developer utility toolkit，面向 Java 后端和企业系统开发中的常见小工具需求。当前版本先提供最小 Maven Java 17 工具库骨架，不依赖 Spring Boot，也不绑定任何业务框架，方便后续逐步扩展。
 
 ## 功能特性
 
-- 字符串判空：提供空值、空白字符串判断。
-- 命名转换：支持驼峰命名与下划线命名互转。
-- SQL 名称校验：校验表名、字段名是否符合基础安全命名规则。
-- 统一响应构造：快速生成成功、失败响应对象。
-- 单元测试覆盖：核心工具类均包含基础测试用例。
+- Java 17 Maven 工具库结构。
+- JUnit 5 测试配置。
+- 预留 `StringUtils`、`SqlNameUtils`、`ResponseBuilder` 三个工具类。
+- 不引入 Spring Boot。
 
 ## 使用场景
 
 - 企业后端项目中的通用工具方法沉淀。
-- 数据库表名、字段名输入前的基础合法性校验。
-- 控制器、服务层或脚本工具中快速构造统一响应对象。
-- 新手学习 Maven Java 工具库项目结构与开源项目基础规范。
+- Java 工具库项目骨架初始化。
+- 新手学习 Maven Java 工具库项目结构与测试配置。
 
 ## 快速开始
 
 ### 环境要求
 
-- JDK 8 或更高版本
+- JDK 17 或更高版本
 - Maven 3.6 或更高版本
 
 ### 构建与测试
@@ -42,22 +40,13 @@ mvn install
 
 ```xml
 <dependency>
-    <groupId>io.github.javadevhelper</groupId>
+    <groupId>io.github.tankai900517</groupId>
     <artifactId>java-dev-helper</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
-### 基础示例
-
-```java
-import io.github.javadevhelper.util.StringUtils;
-
-String tableName = StringUtils.toSnakeCase("userAccount");
-String fieldName = StringUtils.toCamelCase("user_name");
-```
-
-更多示例请查看 [docs/usage.md](docs/usage.md)。
+当前工具类仍是空类，具体方法会在后续版本中逐步补充。更多说明请查看 [docs/usage.md](docs/usage.md)。
 
 ## 项目结构
 
@@ -67,14 +56,12 @@ java-dev-helper/
 │   ├── roadmap.md
 │   └── usage.md
 ├── src/
-│   ├── main/java/io/github/javadevhelper/util/
-│   │   ├── ResponseBuilder.java
-│   │   ├── SqlNameUtils.java
-│   │   └── StringUtils.java
-│   └── test/java/io/github/javadevhelper/util/
-│       ├── ResponseBuilderTest.java
-│       ├── SqlNameUtilsTest.java
-│       └── StringUtilsTest.java
+│   └── main/java/io/github/tankai900517/devhelper/
+│       ├── ResponseBuilder.java
+│       ├── SqlNameUtils.java
+│       └── StringUtils.java
+│   └── test/java/io/github/tankai900517/devhelper/
+│       └── ProjectSmokeTest.java
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
